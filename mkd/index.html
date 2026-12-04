@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Покана · Докторска одбрана на Јована</title>
+<meta name="description" content="Ве поканувам на мојата докторска одбрана. Четврток, 14 јануари 2027, 13:00, ФИНКИ, Скопје.">
+<meta property="og:title" content="Имате пошта ✉️ Покана од Јована">
+<meta property="og:image" content="https://dobrevajovana.github.io/phd-invitation/preview.jpg">
+<meta property="og:description" content="Докторска одбрана · Четврток, 14 јануари 2027 · 13:00 · ФИНКИ, Скопје">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1ea; --ink:#1d1a17; --muted:#6b635b; --accent:#b4432f; --accent-soft:#f3dcd4;
+    --gold:#c9962f; --paper:#fffdf9; --line:#e6ddd2;
+    --env:#ead9c1; --env-dark:#c4a27f; --env-in:#8f6e52; --pocket:#f1e3cd; --flap:#e6d2b6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:radial-gradient(120% 80% at 50% 0%, #fbf7f1 0%, var(--bg) 60%, #efe6da 100%);
+    color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100svh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased}
+  .stage{position:relative;margin:0 auto;width:min(100vw,460px,52svh);min-width:min(100vw,330px);
+    height:192cqw;container-type:inline-size;transition:height .9s ease}
+  /* container units need a wrapper: the stage measures itself */
+  .wrap{container-type:inline-size;width:min(100vw,460px,52svh);min-width:min(100vw,330px);margin:0 auto}
+  .wrap .stage{width:100%}
+
+  /* ---------- intro text ---------- */
+  .intro{position:absolute;left:0;right:0;top:22cqw;text-align:center;transition:opacity .6s ease, transform .6s ease}
+  .intro h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:12.5cqw;line-height:1;margin:0;letter-spacing:-.01em}
+  .intro .from{font-family:Caveat,cursive;font-size:7.5cqw;color:var(--accent);margin-top:3cqw}
+  .intro .tap{font-size:3.6cqw;color:var(--muted);margin-top:16cqw;letter-spacing:.02em;animation:pulse 2.2s ease-in-out infinite}
+  .opened .intro{opacity:0;transform:translateY(-4cqw);pointer-events:none}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* ---------- envelope ---------- */
+  .env{position:absolute;left:7cqw;top:128cqw;width:86cqw;height:58cqw;perspective:160cqw;
+    transition:transform 1s cubic-bezier(.5,0,.75,0), opacity .8s ease}
+  .env button{all:unset;position:absolute;inset:0;cursor:pointer;z-index:20;border-radius:2cqw}
+  .env button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  .opened .env button{display:none}
+  .idle .env{animation:wiggle 3.2s ease-in-out 1.2s infinite}
+  @keyframes wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-2.2deg)}92%{transform:rotate(2deg)}95%{transform:rotate(-1.2deg)}}
+  .back{position:absolute;inset:0;border-radius:1.6cqw;background:linear-gradient(180deg,var(--env-in) 0%,#a7835f 30%,var(--env-dark) 100%);
+    box-shadow:0 3cqw 6cqw -2cqw rgba(60,40,20,.35), 0 1cqw 2cqw rgba(60,40,20,.15);z-index:1}
+  .flap{position:absolute;left:0;top:0;width:100%;height:62%;z-index:9;transform-origin:50% 0;
+    transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+  .flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#efdfc8,var(--flap));
+    clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.2))}
+  .opened .flap{transform:rotateX(180deg)}
+  .flap.under{z-index:2}
+  .pocket{position:absolute;inset:0;z-index:8;pointer-events:none}
+  .pocket svg{width:100%;height:100%;display:block}
+  .seal{position:absolute;left:50%;top:62%;width:15cqw;height:15cqw;margin:-7.5cqw 0 0 -7.5cqw;z-index:10;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#d0614b,#a5321f 55%,#7d2214);
+    box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.3), inset 0 0 0 1.2cqw rgba(0,0,0,.08), inset 0 0 0 1.6cqw rgba(255,255,255,.08);
+    display:grid;place-items:center;color:#f7d9cf;font-family:"Cormorant Garamond",serif;font-weight:700;font-style:italic;font-size:8cqw;
+    transition:transform .5s ease, opacity .5s ease}
+  .opened .seal{transform:scale(1.4) rotate(25deg);opacity:0}
+  .gone .env{transform:translateY(60cqw) rotate(4deg);opacity:0}
+
+  /* ---------- photos (cut-outs with a sticker edge) ---------- */
+  .ph{position:absolute;margin:0;z-index:5;opacity:0;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);
+    transform:rotate(calc(var(--r)*1deg));will-change:transform}
+  .ph img{display:block;width:100%;height:auto;
+    filter:drop-shadow(.5cqw 0 0 #fff) drop-shadow(-.5cqw 0 0 #fff) drop-shadow(0 .5cqw 0 #fff) drop-shadow(0 -.5cqw 0 #fff)
+           drop-shadow(0 1.6cqw 1.8cqw rgba(50,30,15,.28))}
+  .lb{position:absolute;white-space:nowrap;font-family:Caveat,cursive;font-weight:700;font-size:5cqw;line-height:1;color:var(--accent);
+    opacity:0;transform:translateY(1cqw);transition:opacity .5s ease .25s, transform .5s ease .25s}
+  .ar{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .ar path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+    stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .7s ease .15s}
+  .landed .lb{opacity:1;transform:none}
+  .landed .ar path{stroke-dashoffset:0}
+
+  /* ---------- the letter ---------- */
+  .letter{position:absolute;left:5cqw;top:3cqw;width:76cqw;max-height:52cqw;overflow:hidden;z-index:6;
+    background:var(--paper);border-radius:1.4cqw;padding:7cqw 7cqw 8cqw;
+    box-shadow:0 .4cqw 1.2cqw rgba(60,40,20,.12);
+    background-image:radial-gradient(circle at 100% 0,rgba(201,150,47,.10),transparent 40%);
+    transition:transform 1.1s cubic-bezier(.3,1.25,.5,1)}
+  .letter{opacity:0}
+  .opened .letter{opacity:1}
+  .letter.rise{transform:translateY(-40cqw)}
+  .letter.out{z-index:30;left:4cqw;top:116cqw;width:92cqw;max-height:400cqw;transform:none;
+    box-shadow:0 3cqw 8cqw -2cqw rgba(60,40,20,.35);
+    transition:left 1.1s cubic-bezier(.3,1.1,.4,1), top 1.1s cubic-bezier(.3,1.1,.4,1), width 1.1s cubic-bezier(.3,1.1,.4,1),
+               max-height 1.6s ease, transform 1.1s cubic-bezier(.3,1.1,.4,1), box-shadow 1s ease}
+  .letter .kick{font-size:3cqw;letter-spacing:.32em;color:var(--gold);font-weight:600;text-align:center}
+  .letter h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.6cqw;line-height:1.08;text-align:center;margin:3cqw 0 0}
+  .letter .note{font-family:Caveat,cursive;font-size:6cqw;color:var(--accent);text-align:center;margin:3.5cqw 0 0;line-height:1.1}
+  .rule{display:flex;align-items:center;gap:3cqw;margin:6cqw 0 4cqw;color:var(--gold);font-size:3.4cqw}
+  .rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--line)}
+  .items{list-style:none;padding:0;margin:0;display:grid;gap:4.2cqw}
+  .items li{display:grid;grid-template-columns:9cqw 1fr;align-items:start;gap:2.5cqw;font-size:3.9cqw;line-height:1.4}
+  .items .ic{width:9cqw;height:9cqw;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:4.4cqw}
+  .items b{display:block;font-weight:600;font-size:4.2cqw}
+  .items .t{color:var(--accent);font-weight:600}
+  .items a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.6cqw}
+  .sign{font-family:Caveat,cursive;font-size:7.4cqw;text-align:right;margin:7cqw 1cqw 0;line-height:1.05}
+  .sign small{display:block;font-size:5cqw;color:var(--muted)}
+  .actions{display:flex;gap:2.5cqw;justify-content:center;flex-wrap:wrap;margin-top:7cqw}
+  .btn{appearance:none;border:0;cursor:pointer;font:600 3.5cqw Inter,sans-serif;padding:3cqw 4.6cqw;border-radius:99px;text-decoration:none;
+    background:var(--accent);color:#fff;display:inline-flex;align-items:center;gap:1.6cqw}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  .confetti{position:absolute;top:0;width:1.8cqw;height:3cqw;border-radius:.4cqw;z-index:40;pointer-events:none}
+
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#1c1916;--ink:#f1ebe3;--muted:#b3a99d;--line:#3a332c;--accent-soft:#4a2a22}
+    body{background:radial-gradient(120% 80% at 50% 0%,#26221e 0%,var(--bg) 60%,#151210 100%)}
+    .letter{--paper:#fffdf9;color:#1d1a17}
+    .letter .items a{color:#6b635b}
+    .letter .rule::before,.letter .rule::after{background:#e6ddd2}
+    .letter .items .ic{background:#f3dcd4}
+    .letter .btn.ghost{color:#1d1a17;box-shadow:inset 0 0 0 1px #e6ddd2}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="stage idle" id="stage">
+
+  <div class="intro" aria-hidden="false">
+    <h1>Имате пошта</h1>
+    <div class="from">од Јована ✉️</div>
+    <div class="tap">Допрете го пликот за да го отворите</div>
+  </div>
+
+  <!-- photos, in order of appearance -->
+  <figure class="ph" id="p1" style="--x:3;--y:12;--w:40;--r:-6">
+    <img src="dad-and-me.png" alt="Јована на една година, во прегратка кај тато">
+    <svg class="ar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M14 -4 C 18 2, 22 6, 30 10 M30 10 l-5 -1 M30 10 l-2 -3.5"/>
+      <path d="M86 -6 C 88 0, 86 5, 82 9 M82 9 l1 -4.5 M82 9 l4 -2"/>
+    </svg>
+    <span class="lb" style="left:0%;top:-15%">тато</span>
+    <span class="lb" style="left:62%;top:-17%">јас, 1 год.</span>
+  </figure>
+
+  <figure class="ph" id="p2" style="--x:56;--y:10;--w:38;--r:5">
+    <img src="mum-and-me.png" alt="Јована на две години со мама, со дипломска капа">
+    <svg class="ar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M8 -4 C 10 1, 13 3, 18 5 M18 5 l-4.5 -.4 M18 5 l-2.5 -3"/>
+      <path d="M86 -5 C 90 1, 88 5, 84 9 M84 9 l.6 -4.5 M84 9 l4.2 -1.6"/>
+    </svg>
+    <span class="lb" style="left:-4%;top:-15%">мама</span>
+    <span class="lb" style="left:50%;top:-17%">јас, 2 год.</span>
+  </figure>
+
+  <figure class="ph" id="p3" style="--x:9;--y:70;--w:21;--r:4">
+    <img src="school-and-mum.png" alt="Јована во прво одделение, со мама">
+    <svg class="ar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 -3 C 0 10, 6 24, 18 34 M18 34 l-4.6 -1 M18 34 l-.6 -4.4"/>
+      <path d="M112 2 C 106 6, 96 10, 84 10 M84 10 l3.8 -2.4 M84 10 l3.6 2.6"/>
+    </svg>
+    <span class="lb" style="left:-30%;top:-11%">прво одделение</span>
+    <span class="lb" style="left:104%;top:-4%">мама</span>
+  </figure>
+
+  <figure class="ph" id="p4" style="--x:38;--y:68;--w:56;--r:-3">
+    <img src="me-and-sister.png" alt="Јована и нејзината сестра" onerror="this.closest('figure').remove()">
+    <svg class="ar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M64 -3 C 62 3, 58 8, 53 12 M53 12 l1.2 -4.4 M53 12 l3.8 -1.6"/>
+      <path d="M8 24 C 8 28, 9 31, 12 34 M12 34 l-2.6 -2.4 M12 34 l.4 -3.6"/>
+    </svg>
+    <span class="lb" style="left:60%;top:-14%">јас</span>
+    <span class="lb" style="left:-8%;top:11%">сестра ми</span>
+  </figure>
+
+  <!-- envelope -->
+  <div class="env" id="env">
+    <div class="back"></div>
+    <article class="letter" id="letter" aria-live="polite">
+      <div class="kick">ПОКАНА</div>
+      <h2>Ве поканувам на мојата докторска одбрана</h2>
+      <p class="note">Ќе ми биде најголема радост да сте со мене на овој ден!</p>
+      <div class="rule">✦</div>
+      <ul class="items">
+        <li><span class="ic">📅</span><span><b>Четврток, 14 јануари 2027</b></span></li>
+        <li><span class="ic">🎓</span><span><b><span class="t">13:00</span> · Одбрана на докторската дисертација</b>
+          Мал амфитеатар, ФИНКИ, Скопје<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=FINKI+Skopje" target="_blank" rel="noopener">Отвори на мапа</a></span></li>
+        <li><span class="ic">🥂</span><span><b>Шампањ</b>
+          Веднаш по одбраната, наздравуваме заедно.</span></li>
+        <li><span class="ic">🎉</span><span><b><span class="t">18:00</span> · Прослава во Кафана Кафанче</b>
+          Македонска храна, музика и многу радост.<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Kafanche+Skopje" target="_blank" rel="noopener">Отвори на мапа</a></span></li>
+      </ul>
+      <div class="sign"><small>Со љубов,</small>Јована</div>
+      <div class="actions">
+        <button class="btn" id="ics" type="button">📆 Додај во календар</button>
+        <button class="btn ghost" id="replay" type="button">↺ Повторно</button>
+      </div>
+    </article>
+    <div class="pocket" aria-hidden="true">
+      <svg viewBox="0 0 860 580" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e8d5"/><stop offset="1" stop-color="#ead8bd"/></linearGradient>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8d4b7"/><stop offset="1" stop-color="#f1e3cd"/></linearGradient>
+        </defs>
+        <!-- side flaps then bottom flap, leaving the top strip open -->
+        <path d="M0 70 L430 360 L0 580 Z" fill="url(#sg)"/>
+        <path d="M860 70 L430 360 L860 580 Z" fill="url(#sg)"/>
+        <path d="M0 580 L430 300 L860 580 Z" fill="url(#pg)"/>
+        <path d="M0 580 L430 300 L860 580" fill="none" stroke="rgba(120,85,50,.18)" stroke-width="3"/>
+        <path d="M0 70 L430 360 L860 70" fill="none" stroke="rgba(120,85,50,.12)" stroke-width="3"/>
+        <rect x="0" y="70" width="860" height="510" rx="16" fill="none" stroke="rgba(120,85,50,.15)" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="flap" id="flap"></div>
+    <div class="seal" aria-hidden="true">Ј</div>
+    <button id="open" type="button" aria-label="Отвори го пликот"></button>
+  </div>
+
+</main>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const env = document.getElementById('env');
+  const flap = document.getElementById('flap');
+  const letter = document.getElementById('letter');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const u = () => stage.clientWidth / 100;            // 1cqw in px
+  let started = false;
+
+  // The letter is a child of the envelope while inside; photos are stage children.
+  function photoFromEnvelope(fig, delay){
+    const s = getComputedStyle(fig);
+    const x = +s.getPropertyValue('--x'), y = +s.getPropertyValue('--y'),
+          w = +s.getPropertyValue('--w'), r = +s.getPropertyValue('--r');
+    const h = fig.offsetHeight / u();
+    const dx = (50 - (x + w/2)) * u();                // envelope centre is x=50
+    const dyIn = (168 - (y + h/2)) * u();             // tucked inside the pocket
+    const dyUp = (112 - (y + h/2)) * u();             // just popped out of the top
+    if (reduce){ fig.style.opacity = 1; fig.classList.add('landed'); return Promise.resolve(); }
+    const a = fig.animate([
+      { transform:`translate(${dx}px,${dyIn}px) scale(.28) rotate(0deg)`, opacity:1, offset:0 },
+      { transform:`translate(${dx}px,${dyUp}px) scale(.62) rotate(${-r}deg)`, opacity:1, offset:.38, easing:'cubic-bezier(.2,.9,.3,1.25)' },
+      { transform:`translate(0,0) scale(1) rotate(${r}deg)`, opacity:1, offset:1 }
+    ], { duration:1350, delay, easing:'cubic-bezier(.35,0,.25,1)', fill:'both' });
+    return new Promise(res => setTimeout(() => { fig.style.opacity = 1; fig.classList.add('landed'); res(); }, 1400 + delay));
+  }
+
+  function confetti(){
+    if (reduce) return;
+    const cols = ['#b4432f','#c9962f','#f3dcd4','#e2775f','#8fb8d8'];
+    for (let i = 0; i < 46; i++){
+      const c = document.createElement('i'); c.className = 'confetti';
+      c.style.left = (10 + Math.random()*80) + 'cqw';
+      c.style.background = cols[i % cols.length];
+      stage.appendChild(c);
+      const x0 = (Math.random()-.5)*20*u(), top = 110*u();
+      c.animate([
+        { transform:`translate(${x0}px,${top}px) rotate(0)`, opacity:1 },
+        { transform:`translate(${x0*3}px,${top - (30+Math.random()*60)*u()}px) rotate(${360+Math.random()*360}deg)`, opacity:1, offset:.35 },
+        { transform:`translate(${x0*4}px,${top + 50*u()}px) rotate(${900*Math.random()}deg)`, opacity:0 }
+      ], { duration:2200 + Math.random()*900, easing:'cubic-bezier(.2,.6,.4,1)' }).finished.then(() => c.remove());
+    }
+  }
+
+  async function open(){
+    if (started) return; started = true;
+    stage.classList.remove('idle'); stage.classList.add('opened');
+    await wait(450); flap.classList.add('under');       // flap now behind everything that comes out
+    await wait(500);
+    const figs = [...document.querySelectorAll('.ph')];
+    for (let i = 0; i < figs.length; i++){ photoFromEnvelope(figs[i], 0); await wait(820); }
+    await wait(900);
+    letter.classList.add('rise');
+    await wait(1300);
+    // lift the letter out of the envelope: re-parent to the stage at the same spot
+    const lr = letter.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    letter.style.transition = 'none';
+    stage.appendChild(letter);
+    letter.classList.remove('rise');
+    letter.style.left = (lr.left - sr.left) + 'px'; letter.style.top = (lr.top - sr.top) + 'px';
+    letter.style.width = lr.width + 'px';
+    letter.offsetHeight;                               // commit the starting position
+    letter.style.transition = ''; letter.style.left = letter.style.top = letter.style.width = '';
+    letter.classList.add('out');
+    stage.classList.add('gone');
+    confetti();
+    await wait(700);
+    const grow = () => { stage.style.height = (letter.offsetTop + letter.scrollHeight + 6*u()) + 'px'; };
+    grow(); setTimeout(grow, 1700);
+    await wait(500);
+    letter.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+  }
+
+  document.getElementById('open').addEventListener('click', open);
+  document.getElementById('replay').addEventListener('click', () => { scrollTo(0,0); location.reload(); });
+
+  // calendar file with both parts of the day (Skopje is UTC+1 in January)
+  document.getElementById('ics').addEventListener('click', () => {
+    const ev = (uid, s, e, sum, loc, desc) => ['BEGIN:VEVENT', 'UID:'+uid+'@jovana-phd', 'DTSTAMP:20261204T120000Z',
+      'DTSTART:'+s, 'DTEND:'+e, 'SUMMARY:'+sum, 'LOCATION:'+loc, 'DESCRIPTION:'+desc, 'END:VEVENT'];
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jovana//PhD pokana//MK','CALSCALE:GREGORIAN',
+      ...ev('odbrana','20270114T120000Z','20270114T150000Z','Докторска одбрана на Јована','Мал амфитеатар\\, ФИНКИ\\, Скопје','Одбраната почнува во 13:00. Потоа шампањ.'),
+      ...ev('kafanche','20270114T170000Z','20270114T220000Z','Прослава во Кафана Кафанче','Кафана Кафанче\\, Скопје','Прослава на докторатот од 18:00.'),
+      'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' }));
+    a.download = 'pokana-jovana.ics'; a.click();
+  });
+
+  if (location.hash === '#open') setTimeout(open, 600);
+})();
+</script>
+</body>
+</html>
