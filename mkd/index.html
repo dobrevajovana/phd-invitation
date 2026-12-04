@@ -169,7 +169,6 @@
     <div class="wrap-title">
       <div class="s"><span>Специјална</span><span>покана</span></div>
       <div class="c">ВЕ ЧЕКА…</div>
-      <div class="hint">допрете за да ја отворите</div>
     </div>
   </div>
 </div>
@@ -279,7 +278,9 @@
   }
   gift.addEventListener('click', open);
   gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  if (location.hash === '#open') setTimeout(open, 500);
+  // opens by itself; a click opens it sooner
+  const autoOpen = () => setTimeout(open, location.hash === '#open' ? 300 : 3200);
+  if (document.readyState === 'complete') autoOpen(); else addEventListener('load', autoOpen);
 
   // tap an ornament to see the photo bigger
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
