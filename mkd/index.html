@@ -58,15 +58,15 @@
   .bow svg{display:block;width:100%;height:auto}
   .untie .bow{transform:translate(-50%,-44%) scale(.2) rotate(-25deg);opacity:0}
 
-  .wrap-title{position:absolute;z-index:6;left:0;right:0;top:54%;text-align:center;pointer-events:none;transition:opacity .6s ease, transform .8s ease}
+  .wrap-title{position:absolute;z-index:6;left:0;right:0;top:50%;text-align:center;pointer-events:none;transition:opacity .6s ease, transform .8s ease}
   .wrap-title .s{font-family:"Great Vibes",cursive;color:var(--rose);font-size:min(19vmin,150px);line-height:.82;
     text-shadow:0 .2vmin 0 rgba(255,255,255,.7)}
   .wrap-title .s span{display:block}
   .wrap-title .s span+span{margin-left:18vmin}
   .wrap-title .c{margin-top:5vmin;letter-spacing:.55em;font-size:min(3.6vmin,22px);color:#5b4a43;font-weight:600;padding-left:.55em}
-  .hint{position:absolute;z-index:6;left:0;right:0;bottom:calc(5vmin + env(safe-area-inset-bottom));text-align:center;
+  .hint{margin-top:4vmin;text-align:center;
     font-size:min(3.6vmin,18px);letter-spacing:.2em;color:#7d6b60;animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
-  .untie .wrap-title,.untie .hint{opacity:0;transform:translateY(-2vmin)}
+  .untie .wrap-title{opacity:0;transform:translateY(-2vmin)}
   @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
   .gift:focus-visible{outline:none}
   .gift:focus-visible .bow{filter:drop-shadow(0 0 2vmin #fff)}
@@ -88,7 +88,7 @@
     background:conic-gradient(from 210deg, var(--gold-d), var(--gold-l), var(--gold), #fff3c8, var(--gold-d), var(--gold-l), var(--gold-d));
     box-shadow:0 2cqw 3.5cqw rgba(30,0,4,.55), inset 0 0 0 .3cqw rgba(255,255,255,.25)}
   .orn button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .orn .ph{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fffaf0,#efe4cf);
+  .orn .ph{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fffaf0,#efe4cf);
     box-shadow:inset 0 0 2cqw rgba(80,50,10,.35)}
   .orn img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%);display:block}
   .orn .cp{display:block;text-align:center;font-family:"Great Vibes",cursive;color:#fbeed3;font-size:5.4cqw;line-height:1;margin-top:1.6cqw;white-space:nowrap;
@@ -199,8 +199,8 @@
   <div class="wrap-title" aria-hidden="true">
     <div class="s"><span>Посебна</span><span>пратка</span></div>
     <div class="c">ВЕ ЧЕКА…</div>
+    <div class="hint">допрете за да ја отворите</div>
   </div>
-  <div class="hint">допрете за да ја отворите</div>
 </div>
 
 <!-- ============ the scene ============ -->
