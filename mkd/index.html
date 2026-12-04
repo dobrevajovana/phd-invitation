@@ -49,10 +49,15 @@
   .open.fade{opacity:0}
 
   .bow{position:absolute;z-index:5;left:50%;top:30%;width:66cqw;transform:translate(-50%,-15%);
-    filter:drop-shadow(0 2.2cqw 2cqw rgba(40,0,8,.35)) drop-shadow(0 .5cqw .6cqw rgba(40,0,8,.3));
-    transition:transform .9s cubic-bezier(.5,-0.5,.7,.2), opacity .7s ease .15s}
+    filter:drop-shadow(0 2.2cqw 2cqw rgba(40,0,8,.35)) drop-shadow(0 .5cqw .6cqw rgba(40,0,8,.3))}
   .bow img{display:block;width:100%;height:auto}
-  .untie .bow{transform:translate(-50%,-80%) scale(.6) rotate(-14deg);opacity:0}
+  .untie .bow{animation:untie 1.3s cubic-bezier(.45,0,.6,1) forwards}
+  @keyframes untie{
+    0%{transform:translate(-50%,-15%) scale(1) rotate(0);opacity:1}
+    14%{transform:translate(-50%,-15%) scale(1.06) rotate(-5deg)}
+    28%{transform:translate(-50%,-15%) scale(1.06) rotate(5deg)}
+    42%{transform:translate(-50%,-16%) scale(1.1) rotate(-3deg);opacity:1}
+    100%{transform:translate(-50%,-95%) scale(.5) rotate(-18deg);opacity:0}}
 
   .wrap-title{position:absolute;z-index:6;left:0;right:0;top:66%;text-align:center;pointer-events:none;transition:opacity .6s ease, transform .8s ease}
   .wrap-title .s{font-family:"Great Vibes",cursive;color:#7a0d17;font-size:19cqw;line-height:.86;
@@ -271,7 +276,7 @@
   async function open(){
     if (started) return; started = true;
     gift.classList.add('untie');
-    await wait(650);
+    await wait(1150);
     gift.classList.add('open');
     await wait(500);
     document.body.classList.add('shown');
@@ -285,8 +290,11 @@
   gift.addEventListener('click', open);
   gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   // opens by itself; a click opens it sooner
-  const autoOpen = () => setTimeout(open, location.hash === '#open' ? 300 : 3200);
-  if (document.readyState === 'complete') autoOpen(); else addEventListener('load', autoOpen);
+  // start as soon as the box and the bow are on screen (not waiting for the photos)
+  const ready = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
+  Promise.all([ready('box.jpg'), ready('bow.webp'), document.fonts ? document.fonts.ready : 0])
+    .then(() => setTimeout(open, location.hash === '#open' ? 300 : 1800));
+  setTimeout(open, 7000);   // safety net on very slow connections
 
   // tap an ornament to see the photo bigger
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
