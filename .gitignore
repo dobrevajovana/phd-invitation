@@ -10,3 +10,7 @@
 !mkd/*.png
 !mkd/*.jpg
 !mkd/*.webp
+!finki/
+!finki/index.html
+!finki-proslava/
+!finki-proslava/index.html

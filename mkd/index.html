@@ -240,7 +240,7 @@
         <div class="row rv" style="--d:1.9s">🥂 Веднаш по одбраната, <b>шампањ</b></div>
 
         <div class="then rv" style="--d:2.05s">а потоа прослава</div>
-        <div class="row rv" style="--d:2.2s"><b>18:00</b> · Кафана Кафанче<br>
+        <div class="row rv" style="--d:2.2s"><b>17:00</b> · Кафана Кафанче<br>
           <a class="map" href="https://www.google.com/maps/search/?api=1&query=Kafanche+Skopje" target="_blank" rel="noopener">МАПА</a></div>
 
         <div class="sign rv" style="--d:2.4s"><small>Со љубов,</small>Јована</div>
@@ -313,7 +313,7 @@
       'DTSTART:'+s,'DTEND:'+e,'SUMMARY:'+sum,'LOCATION:'+loc,'DESCRIPTION:'+desc,'END:VEVENT'];
     const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jovana//PhD pokana//MK','CALSCALE:GREGORIAN',
       ...ev('odbrana','20270114T120000Z','20270114T150000Z','Докторска одбрана на Јована','Мал амфитеатар\\, ФИНКИ\\, Скопје','Одбраната почнува во 13:00. Потоа шампањ.'),
-      ...ev('kafanche','20270114T170000Z','20270114T220000Z','Прослава во Кафана Кафанче','Кафана Кафанче\\, Скопје','Прослава од 18:00.'),
+      ...ev('kafanche','20270114T160000Z','20270114T220000Z','Прослава во Кафана Кафанче','Кафана Кафанче\\, Скопје','Прослава од 17:00.'),
       'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' }));
